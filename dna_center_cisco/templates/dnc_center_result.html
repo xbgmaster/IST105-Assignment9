@@ -1,0 +1,66 @@
+<form method="POST">
+    {% csrf_token %}
+    <div style="text-align: center;">
+        <label for="ipDevice">Enter device IP address:</label><br>
+        <input type="text" name="ipDevice" id="ipDevice"><br><br>
+        <button type="submit">Submit</button>
+    </div>
+</form>
+
+{% if error %}
+<p style="color:red;">Error: {{ error }}</p>
+{% endif %}
+
+{% if auth_success %}
+<h2 style="text-align: center;">Assignment # 9</h2>
+<p>
+<h2>Authentication Token:</h2> {{ auth_success }}</p>
+{% else %}
+<p>No data available. Submit the form to fetch token.</p>
+{% endif %}
+
+{% if devices %}
+<h2>Network Devices</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Hostname</th>
+        <th>IP Address</th>
+        <th>Platform</th>
+        <th>Status</th>
+    </tr>
+    {% for device in devices %}
+    <tr>
+        <td>{{ device.hostname }}</td>
+        <td>{{ device.ip }}</td>
+        <td>{{ device.platform }}</td>
+        <td>{{ device.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No data available. Submit the form to fetch devices.</p>
+{% endif %}
+
+{% if interfaces %}
+<h2>Device Interfaces : {{ ipDevice }}</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Interface</th>
+        <th>IP Address</th>
+        <th>Platform</th>
+        <th>Status</th>
+    </tr>
+    {% for interface in interfaces %}
+    <tr>
+        <td>{{ interface.portName }}</td>
+        <td>{{ interface.status }}</td>
+        <td>{{ interface.vlanId }}</td>
+        <td>{{ interface.speed }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No data available. Enter device IP address and submit the form to fetch interfaces.</p>
+{% endif %}
+
+<a href="/sets/">🔍 Saved Sets</a>
